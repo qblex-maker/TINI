@@ -1,0 +1,32 @@
+# electron-builder yapılandırması — Windows .exe üretimi
+# Kullanım talimatları README-ELECTRON.md içinde.
+
+appId: com.tini.player
+productName: TINI
+copyright: TINI Player
+
+# Yalnızca gerekli dosyalar pakete girer
+files:
+  - dist/**
+  - electron/**
+  - package.json
+
+# Çıktı klasörü
+directories:
+  output: release
+
+# Windows hedefleri: kurulum sihirbazı (NSIS) + taşınabilir exe
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TINI
